@@ -1,7 +1,10 @@
-const square = n => n*n;
+const scanTkt = require("./normal.js");
 
-console.log(square(4));
+/*document.getElementById("ride").addEventListener("change", function(){
+    const elm = this.value;
 
-( function() {
-    console.log(4*4);
-} )();
+    if(elm){        window.location.href = elm;    }
+});*/
+
+//scanTkt();
+//console.log(scanTkt.scanTkt);
