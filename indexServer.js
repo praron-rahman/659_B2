@@ -33,13 +33,55 @@ http.createServer((req, res)=>{
         newQ.push(newId);//arr enlarging + arr > JSON
         db.writeFileSync("index.json", JSON.stringify(newQ));
         //responsing with qlen and time
-        res.writeHead(200, {"content-type":"text/javascript"});
+        res.writeHead(200, {"content-type":"text/html"});
         res.end(
-            `<script>
-            document.getElementById("peopleBefore").textContent=${qlen-1};
-            </script>`
-        );
-        
+        `
+        <!DOCTYPE html>
+        <html lang="en">
+        <head>
+        <meta charset="UTF-8">
+        <title>QMS Timer</title>
+        <style>
+            body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+            background: #f0f0f0;
+            }
+            #timer {
+            font-size: 3em;
+            color: #007bff;
+            padding: 20px;
+            border: 2px solid #007bff;
+            border-radius: 10px;
+            display: inline-block;
+            background: #fff;
+            }
+        </style>
+        </head>
+        <body>
+        <div id="timer"></div>
+
+        <script>
+            // variable for queue length (seconds)
+            let qlen = ${qlen}; // change this value as needed
+
+            const timerDisplay = document.getElementById("timer");
+            timerDisplay.textContent = qlen;
+
+            const countdown = setInterval(() => {
+            qlen--;
+            timerDisplay.textContent = qlen;
+
+            if (qlen <= 0) {
+                clearInterval(countdown);
+                timerDisplay.textContent = "Time's up!";
+            }
+            }, 1000);
+        </script>
+        </body>
+        </html>
+        `
+        ); 
     });
-    
 }).listen(3000);
